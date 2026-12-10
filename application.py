@@ -1,17 +1,23 @@
-def app(application):
-    count={}
-    for i in application.values():
-        if i in count:
-           count[i] +=1
-        else:
-           count[i] = 1
-    return count 
+class Application:
+    def __init__(self,id,company,role,status):
+        self.id =id
+        self.company = company
+        self.role = role
+        self.status = status
+
+    def update_status(self,new_status):
+        self.status = new_status
+    def to_dict(self):
+        application = {}
+        application["id"] = self.id
+        application["company"] = self.company
+        application["role"] = self.role
+        application["status"] = self.status
+
+        return application
+
+    def __str__(self):
+        return f"{self.id} | {self.company} | {self.role} | {self.status}"
     
 
-a = {}
-n = int(input("enter number of companies: "))
-for i in range(n):
-    c = input("enter company name: ")
-    s = input("enter status of application: ")
-    a[c] = s
-print(app(a))
+    
