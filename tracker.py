@@ -1,9 +1,8 @@
 from application import Application
-
+import database
 class ApplicationTracker:
     def __init__(self):
-        self.applications = []
-        self.next_id = 1
+        database.initialize_database()
 
     def add_application(self,company,role,status):
         if not company.strip():
@@ -14,40 +13,38 @@ class ApplicationTracker:
 
         if not status.strip():
             raise ValueError("Status cannot be empty")
-        a = Application(self.next_id,company,role,status)
-        self.applications.append(a)
-        self.next_id +=1
+        return database.add_application(
+            company.strip(),
+            role.strip(),
+            status.strip()
+        )
+    
     def view_applications(self):
-        if not self.applications:
-            print("No applications found")
+        rows = database.view_applications()
+
+        if not rows:
+            print("No applications found.")
             return
-        for a in self.applications:
+
+        for row in rows:
+            a = Application(*row)
             print(a)
+
     def search_application(self,company):
-        match = []
-        for a in self.applications:
-            if a.company.strip().lower() == company.strip().lower():
-                match.append(a)
-        return match
+        rows = database.search_application(company.strip())
+        return [Application(*row) for row in rows]
+
+   
     def update_application(self, application_id, status):
-        for a in self.applications:
-            if a.id == application_id:
-                a.update_status(status)
-                return True
+        if not status.strip():
+            raise ValueError("Status cannot be empty")
 
-        return False
+        return database.update_application(
+            application_id, status.strip()
+        )
+    
     def delete_application(self,id):
-        for a in self.applications:
-             if(a.id == id):
-                 self.applications.remove(a)
-                 return True
-
-        return False
+        return database.delete_application(id)
+    
     def get_statistics(self):
-        count = {}
-        for a in self.applications:
-            if a.status in count:
-                count[a.status] += 1
-            else:
-                count[a.status] = 1
-        return count
+        return database.get_statistics()

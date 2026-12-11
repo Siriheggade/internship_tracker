@@ -1,8 +1,8 @@
 from tracker import ApplicationTracker
-from storage import save_applications, load_applications
+
 
 tracker = ApplicationTracker()
-load_applications(tracker)
+
 
 while True:
     print("\nINTERNSHIP APPLICATION TRACKER")
@@ -22,9 +22,11 @@ while True:
         status = input("Enter application status: ")
 
         try:
-            tracker.add_application(company, role, status)
-            save_applications(tracker)
-            print("Application added successfully!")
+            application_id = tracker.add_application(
+                company, role, status
+            )
+
+            print(f"Application added successfully! ID: {application_id}")
         except ValueError as e:
             print(e)
 
@@ -50,7 +52,7 @@ while True:
                 raise ValueError("Status cannot be empty.")
 
             if tracker.update_application(application_id, status):
-                save_applications(tracker)
+                
                 print("Application updated successfully!")
             else:
                 print("Application ID not found.")
@@ -63,7 +65,7 @@ while True:
             application_id = int(input("Enter application ID to delete: "))
 
             if tracker.delete_application(application_id):
-                save_applications(tracker)
+                
                 print("Application deleted successfully!")
             else:
                 print("Application ID not found.")
