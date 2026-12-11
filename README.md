@@ -1,53 +1,71 @@
 # Internship Application Tracker
 
-A Python-based command-line application designed to help
-students manage and track their internship applications.
+A Python-based command-line application for managing
+internship applications using SQLite for persistent storage.
 
 ## Features
 
-- Add, view, search, update and delete applications
-- Case-insensitive company search
-- Automatic unique ID generation
-- Application status statistics
-- Persistent JSON storage
-- Input validation and exception handling
-- 15 automated tests using pytest
+- Add, view, search, update and delete applications.
+- Case-insensitive company search.
+- Support for multiple applications at the same company.
+- Automatically generated unique application IDs.
+- Application status statistics.
+- Input validation and exception handling.
+- Persistent SQLite database storage.
+- 15 automated tests using pytest.
 
-## Technologies Used
+## Tech Stack
 
 - Python
+- SQLite
 - Object-Oriented Programming (OOP)
-- JSON
 - Pytest
 - Git and GitHub
 
 ## Project Structure
 
-- application.py - Application data model
-- tracker.py - Application management logic
-- storage.py - JSON storage and retrieval
-- main.py - Command-line interface
-- test_tracker.py - Automated testing
-- requirements.txt - Project dependencies
+```text
+internship_tracker/
+├── application.py
+├── tracker.py
+├── database.py
+├── main.py
+├── test_tracker.py
+├── schema.sql
+├── queries.sql
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
 
 ## Installation
 
-Create a virtual environment:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Siriheggade/internship_tracker.git
+cd internship_tracker
+```
+
+### 2. Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate the virtual environment on Windows PowerShell:
+### 3. Activate the virtual environment
+
+Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+### 4. Install dependencies
 
 ```bash
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
 ## Running the Application
@@ -56,16 +74,36 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-## Running Tests
+The SQLite database is automatically initialized when
+the application starts.
+
+## Running Automated Tests
 
 ```bash
-python -m pytest -v
+python -m pytest test_tracker.py -v
 ```
+
+## Version History
+
+### Version 1.0
+
+- Object-oriented command-line application.
+- JSON-based persistent storage.
+- Automated unit testing.
+
+### Version 2.0
+
+- SQLite database integration.
+- Parameterized SQL queries.
+- Automatic ID generation.
+- Isolated database testing.
+- Improved separation of concerns.
 
 ## Future Improvements
 
-- SQLite database integration
-- REST API using FastAPI
-- Web-based dashboard
-- Advanced filtering and analytics
-- Application deadline tracking
+- REST API using FastAPI.
+- Web-based dashboard.
+- Advanced filtering and sorting.
+- Application deadlines and reminders.
+- Application analytics and visualization.
+- User authentication.

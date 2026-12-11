@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 desktop.ini
 applications.json
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
